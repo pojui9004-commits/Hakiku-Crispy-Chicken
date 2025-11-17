@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAKIKU Crispy Chicken - Premium Chicken Meals</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Warna untuk mode terang */
+            --primary-color: #1a365d;
+            --secondary-color: #2d3748;
+            --accent-color: #3182ce;
+            --background-color: #f7fafc;
+            --card-color: #ffffff;
+            --text-color: #2d3748;
+            --text-light: #718096;
+            --border-color: #e2e8f0;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        .dark-mode {
+            /* Warna untuk mode gelap */
+            --primary-color: #2d3748;
+            --secondary-color: #4a5568;
+            --accent-color: #4299e1;
+            --background-color: #1a202c;
+            --card-color: #2d3748;
+            --text-color: #e2e8f0;
+            --text-light: #a0aec0;
+            --border-color: #4a5568;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: var(--transition);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--card-color);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-left: 10px;
+        }
+
+        .logo-icon {
+            color: var(--accent-color);
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+        }
+
+        .language-toggle, .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1rem;
+            cursor: pointer;
+            margin-left: 15px;
+            transition: var(--transition);
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        .language-toggle:hover, .theme-toggle:hover {
+            background-color: var(--border-color);
+        }
+
+        .cart-icon {
+            position: relative;
+            margin-left: 15px;
+            cursor: pointer;
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            padding: 150px 0 100px;
+            text-align: center;
+            margin-top: 70px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards 0.5s;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: white;
+            color: var(--primary-color);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text {
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: fadeInLeft 1s forwards 0.5s;
+        }
+
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .vision-mission {
+            margin-top: 30px;
+        }
+
+        .vision-mission h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .about-image {
+            opacity: 0;
+            transform: translateX(20px);
+            animation: fadeInRight 1s forwards 0.5s;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Services Section */
+        .services {
+            background-color: var(--background-color);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--card-color);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .service-card p {
+            color: var(--text-light);
+        }
+
+        /* Products Section */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background-color: var(--card-color);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .product-info p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+        }
+
+        .product-price {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .price {
+            font-weight: 700;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+        }
+
+        .add-to-cart {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .add-to-cart:hover {
+            background-color: var(--primary-color);
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background-color: var(--background-color);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background-color: var(--card-color);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 1s forwards;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            margin-right: 15px;
+        }
+
+        .author-info h4 {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+        }
+
+        .author-info p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-form {
+            opacity: 0;
+            transform: translateX(-20px);
+            animation: fadeInLeft 1s forwards 0.5s;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background-color: var(--card-color);
+            color: var(--text-color);
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 2px rgba(49, 130, 206, 0.2);
+        }
+
+        .submit-button {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .submit-button:hover {
+            background-color: var(--primary-color);
+        }
+
+        .contact-info {
+            opacity: 0;
+            transform: translateX(20px);
+            animation: fadeInRight 1s forwards 0.5s;
+        }
+
+        .contact-details {
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            margin-bottom: 15px;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+        }
+
+        .contact-text h4 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .contact-text p {
+            color: var(--text-light);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background-color: var(--card-color);
+            color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+
+        .social-link:hover {
+            background-color: var(--accent-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--accent-color);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #cbd5e0;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #4a5568;
+            color: #cbd5e0;
+            font-size: 0.9rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background-color: var(--card-color);
+            border-radius: 10px;
+            width: 90%;
+            max-width: 600px;
+            padding: 30px;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--primary-color);
+        }
+
+        .modal-product {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .modal-product-image {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .modal-product-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .modal-product-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        .modal-product-info .price {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .modal-product-info p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .quantity-btn {
+            width: 35px;
+            height: 35px;
+            background-color: var(--border-color);
+            border: none;
+            border-radius: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quantity-btn:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .quantity {
+            margin: 0 15px;
+            font-weight: 600;
+        }
+
+        .add-to-cart-modal {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .add-to-cart-modal:hover {
+            background-color: var(--primary-color);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image,
+            .contact-info {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+
+            nav {
+                width: 100%;
+                order: 3;
+                margin-top: 15px;
+                display: none;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+
+            nav ul li {
+                margin: 10px 0;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+
+            .section-title h2 {
+                font-size: 2rem;
+            }
+
+            .modal-product {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 120px 0 80px;
+            }
+
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+
+            section {
+                padding: 60px 0;
+            }
+
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-drumstick-bite logo-icon"></i>
+                <h1>HAKIKU Crispy Chicken</h1>
+            </div>
+            
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#home">Beranda</a></li>
+                    <li><a href="#about">Tentang Kami</a></li>
+                    <li><a href="#services">Layanan</a></li>
+                    <li><a href="#products">Produk</a></li>
+                    <li><a href="#testimonials">Testimoni</a></li>
+                    <li><a href="#contact">Kontak</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-controls">
+                <button class="language-toggle" id="languageToggle">ID | EN</button>
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <div class="cart-icon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Premium Chicken Meals, Fresh Every Day</h2>
+                <p>Membangun Masa Depan Digital Bisnis Anda dengan hidangan ayam crispy berkualitas premium yang selalu segar setiap hari.</p>
+                <a href="#contact" class="cta-button">Hubungi Kami</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>Tentang Kami</h2>
+                <p>Kenali lebih dalam tentang HAKIKU Crispy Chicken dan komitmen kami dalam menyajikan hidangan terbaik</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>HAKIKU Crispy Chicken</h3>
+                    <p>HAKIKU Crispy Chicken adalah perusahaan yang berdedikasi untuk menyajikan hidangan ayam crispy dengan kualitas premium. Dengan bahan-bahan pilihan dan proses pengolahan yang higienis, kami memastikan setiap hidangan yang disajikan memiliki cita rasa yang konsisten dan memuaskan.</p>
+                    <p>Didirikan pada tahun 2020, HAKIKU telah berkembang menjadi salah satu merek makanan cepat saji terpercaya dengan fokus pada kualitas, kebersihan, dan kepuasan pelanggan.</p>
+                    
+                    <div class="vision-mission">
+                        <h4>Visi</h4>
+                        <p>Menjadi perusahaan makanan cepat saji terdepan yang menyajikan hidangan ayam crispy berkualitas premium dengan cita rasa khas Indonesia.</p>
+                        
+                        <h4>Misi</h4>
+                        <p>1. Menyediakan hidangan ayam crispy dengan bahan-bahan terbaik dan proses pengolahan yang higienis.</p>
+                        <p>2. Memberikan pelayanan terbaik kepada pelanggan dengan standar kualitas yang konsisten.</p>
+                        <p>3. Mengembangkan inovasi produk yang sesuai dengan selera masyarakat Indonesia.</p>
+                    </div>
+                </div>
+                
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="HAKIKU Crispy Chicken Store">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Layanan Kami</h2>
+                <p>Berbagai layanan unggulan yang kami tawarkan untuk memenuhi kebutuhan kuliner Anda</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Makan di Tempat</h3>
+                    <p>Nikmati hidangan ayam crispy terbaik kami di tempat dengan suasana yang nyaman dan bersih.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Pesan Antar</h3>
+                    <p>Pesanan Anda akan diantar dengan cepat dan tetap hangat sampai ke lokasi tujuan.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <h3>Take Away</h3>
+                    <p>Ambil pesanan Anda langsung di outlet kami dengan proses yang cepat dan mudah.</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Catering & Acara</h3>
+                    <p>Kami menyediakan layanan catering untuk berbagai acara dengan paket yang menarik.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products">
+        <div class="container">
+            <div class="section-title">
+                <h2>Katalog Produk</h2>
+                <p>Berbagai pilihan hidangan ayam crispy lezat dengan kualitas premium</p>
+            </div>
+            
+            <div class="products-grid">
+                <div class="product-card" data-product="1">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1625813506062-0aeb1d7a094e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Crispy Chicken Original">
+                    </div>
+                    <div class="product-info">
+                        <h3>Crispy Chicken Original</h3>
+                        <p>Ayam crispy dengan bumbu original yang gurih dan renyah, disajikan dengan nasi dan saus pilihan.</p>
+                        <div class="product-price">
+                            <span class="price">Rp 25.000</span>
+                            <button class="add-to-cart">Tambah</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-product="2">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Spicy Crispy Chicken">
+                    </div>
+                    <div class="product-info">
+                        <h3>Spicy Crispy Chicken</h3>
+                        <p>Ayam crispy dengan bumbu pedas yang menggugah selera, cocok untuk pecinta makanan pedas.</p>
+                        <div class="product-price">
+                            <span class="price">Rp 27.000</span>
+                            <button class="add-to-cart">Tambah</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-product="3">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1608039755401-742074f0548d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Cheese Crispy Chicken">
+                    </div>
+                    <div class="product-info">
+                        <h3>Cheese Crispy Chicken</h3>
+                        <p>Ayam crispy dengan lapisan keju yang melimpah, memberikan cita rasa gurih yang istimewa.</p>
+                        <div class="product-price">
+                            <span class="price">Rp 30.000</span>
+                            <button class="add-to-cart">Tambah</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="product-card" data-product="4">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Family Pack Crispy Chicken">
+                    </div>
+                    <div class="product-info">
+                        <h3>Family Pack Crispy Chicken</h3>
+                        <p>Paket keluarga dengan 8 potong ayam crispy, nasi, dan minuman untuk 4 orang.</p>
+                        <div class="product-price">
+                            <span class="price">Rp 95.000</span>
+                            <button class="add-to-cart">Tambah</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Testimoni Pelanggan</h2>
+                <p>Apa kata pelanggan tentang pengalaman mereka menikmati hidangan HAKIKU Crispy Chicken</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Ayam crispy HAKIKU memang juara! Teksturnya renyah di luar namun lembut di dalam. Bumbunya meresap sempurna. Sudah berkali-kali pesan dan tidak pernah mengecewakan."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">NA</div>
+                        <div class="author-info">
+                            <h4>Nurul Atikah AR</h4>
+                            <p>Pelanggan Setia</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Pelayanan cepat dan ramah. Ayamnya selalu fresh dan crispy. Anak-anak saya sangat suka dengan varian cheese-nya. Recommended banget untuk keluarga!"
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">DT</div>
+                        <div class="author-info">
+                            <h4>Devi Febrianti Tokala</h4>
+                            <p>Ibu Rumah Tangga</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Sebagai pecinta makanan pedas, varian spicy HAKIKU memuaskan sekali. Pedasnya nendang tapi tidak mengganggu cita rasa ayamnya. Packagingnya juga rapi dan tetap hangat sampai di rumah."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JW</div>
+                        <div class="author-info">
+                            <h4>Jean Watalua Zacharias</h4>
+                            <p>Karyawan Swasta</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Saya sering pesan paket keluarga untuk acara kumpul-kumpul. Porsinya pas untuk 4 orang dan harganya terjangkau. Teman-teman selalu memuji rasa ayam crispy HAKIKU."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">YJ</div>
+                        <div class="author-info">
+                            <h4>Yolla Jasmin</h4>
+                            <p>Mahasiswa</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Kebersihan outlet HAKIKU sangat terjaga. Proses pengambilan pesanan take away cepat dan efisien. Ayam crispy original favorit saya, gurih dan tidak berminyak."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">DK</div>
+                        <div class="author-info">
+                            <h4>Dian Kardila</h4>
+                            <p>Pegawai Negeri</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="testimonial-text">
+                        "Setiap akhir pekan saya selalu menyempatkan makan di HAKIKU. Suasana tempatnya nyaman, pelayanannya excellent, dan yang paling penting ayam crispy-nya selalu konsisten enaknya."
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">IN</div>
+                        <div class="author-info">
+                            <h4>Imanuel Juan Naslewan</h4>
+                            <p>Wiraswasta</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Kontak Kami</h2>
+                <p>Hubungi kami untuk informasi lebih lanjut atau kunjungi outlet HAKIKU Crispy Chicken terdekat</p>
+            </div>
+            
+            <div class="contact-content">
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Nama Lengkap</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Pesan</label>
+                            <textarea id="message" name="message" rows="5" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="submit-button">Kirim Pesan</button>
+                    </form>
+                </div>
+                
+                <div class="contact-info">
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Alamat</h4>
+                                <p>Jl. Moha Lasuloro Jl. Moha Lrg. 3, Antang, Kec. Manggala, Kota Makassar, Sulawesi Selatan 90234</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Telepon</h4>
+                                <p>+62 812-3456-7890</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Email</h4>
+                                <p>info@hakikucrispychicken.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="contact-text">
+                                <h4>Jam Operasional</h4>
+                                <p>Setiap Hari: 09.00 - 22.00 WITA</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="map-location">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3973.782834879602!2d119.45726707464612!3d-5.147453252970969!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dbefd5fb5c2a0b5%3A0x5e294e10a5f5b5f!2sJl.%20Moha%20Lasuloro%20Jl.%20Moha%20Lrg.%203%2C%20Antang%2C%20Kec.%20Manggala%2C%20Kota%20Makassar%2C%20Sulawesi%20Selatan%2090234!5e0!3m2!1sid!2sid!4v1689323456789!5m2!1sid!2sid" width="100%" height="200" style="border:0; border-radius: 10px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="social-link">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>HAKIKU Crispy Chicken</h3>
+                    <p>Premium Chicken Meals, Fresh Every Day. Menyajikan hidangan ayam crispy berkualitas premium dengan cita rasa yang tak terlupakan.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Link Cepat</h3>
+                    <ul>
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#about">Tentang Kami</a></li>
+                        <li><a href="#services">Layanan</a></li>
+                        <li><a href="#products">Produk</a></li>
+                        <li><a href="#testimonials">Testimoni</a></li>
+                        <li><a href="#contact">Kontak</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Layanan</h3>
+                    <ul>
+                        <li><a href="#">Makan di Tempat</a></li>
+                        <li><a href="#">Pesan Antar</a></li>
+                        <li><a href="#">Take Away</a></li>
+                        <li><a href="#">Catering & Acara</a></li>
+                        <li><a href="#">Promo Spesial</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Kontak</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Jl. Moha Lasuloro, Makassar</li>
+                        <li><i class="fas fa-phone"></i> +62 812-3456-7890</li>
+                        <li><i class="fas fa-envelope"></i> info@hakikucrispychicken.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 HAKIKU Crispy Chicken. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-product">
+                <div class="modal-product-image">
+                    <img id="modalImage" src="" alt="Product Image">
+                </div>
+                <div class="modal-product-info">
+                    <h3 id="modalTitle"></h3>
+                    <span class="price" id="modalPrice"></span>
+                    <p id="modalDescription"></p>
+                    
+                    <div class="quantity-selector">
+                        <button class="quantity-btn minus">-</button>
+                        <span class="quantity">1</span>
+                        <button class="quantity-btn plus">+</button>
+                    </div>
+                    
+                    <button class="add-to-cart-modal">Tambah ke Keranjang</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const themeToggle = document.getElementById('themeToggle');
+        const languageToggle = document.getElementById('languageToggle');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const nav = document.querySelector('nav');
+        const productCards = document.querySelectorAll('.product-card');
+        const modal = document.getElementById('productModal');
+        const closeModal = document.querySelector('.close-modal');
+        const minusBtn = document.querySelector('.minus');
+        const plusBtn = document.querySelector('.plus');
+        const quantityDisplay = document.querySelector('.quantity');
+        const cartCount = document.querySelector('.cart-count');
+        const contactForm = document.getElementById('contactForm');
+
+        // Product Data
+        const products = {
+            1: {
+                title: 'Crispy Chicken Original',
+                price: 'Rp 25.000',
+                description: 'Ayam crispy dengan bumbu original yang gurih dan renyah, disajikan dengan nasi dan saus pilihan. Diolah dengan teknik khusus untuk menghasilkan tekstur yang sempurna.',
+                image: 'https://images.unsplash.com/photo-1625813506062-0aeb1d7a094e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80'
+            },
+            2: {
+                title: 'Spicy Crispy Chicken',
+                price: 'Rp 27.000',
+                description: 'Ayam crispy dengan bumbu pedas yang menggugah selera, cocok untuk pecinta makanan pedas. Tingkat kepedasan dapat disesuaikan dengan permintaan.',
+                image: 'https://images.unsplash.com/photo-1604503468506-a8da13d82791?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80'
+            },
+            3: {
+                title: 'Cheese Crispy Chicken',
+                price: 'Rp 30.000',
+                description: 'Ayam crispy dengan lapisan keju yang melimpah, memberikan cita rasa gurih yang istimewa. Dipadukan dengan saus spesial untuk pengalaman kuliner yang tak terlupakan.',
+                image: 'https://images.unsplash.com/photo-1608039755401-742074f0548d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80'
+            },
+            4: {
+                title: 'Family Pack Crispy Chicken',
+                price: 'Rp 95.000',
+                description: 'Paket keluarga dengan 8 potong ayam crispy, nasi, dan minuman untuk 4 orang. Pilihan ekonomis untuk makan bersama keluarga dengan cita rasa yang tetap premium.',
+                image: 'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80'
+            }
+        };
+
+        // Language Data
+        const translations = {
+            id: {
+                // Header
+                'navHome': 'Beranda',
+                'navAbout': 'Tentang Kami',
+                'navServices': 'Layanan',
+                'navProducts': 'Produk',
+                'navTestimonials': 'Testimoni',
+                'navContact': 'Kontak',
+                
+                // Hero
+                'heroTitle': 'Premium Chicken Meals, Fresh Every Day',
+                'heroSubtitle': 'Membangun Masa Depan Digital Bisnis Anda dengan hidangan ayam crispy berkualitas premium yang selalu segar setiap hari.',
+                'heroCta': 'Hubungi Kami',
+                
+                // About
+                'aboutTitle': 'Tentang Kami',
+                'aboutSubtitle': 'Kenali lebih dalam tentang HAKIKU Crispy Chicken dan komitmen kami dalam menyajikan hidangan terbaik',
+                
+                // Services
+                'servicesTitle': 'Layanan Kami',
+                'servicesSubtitle': 'Berbagai layanan unggulan yang kami tawarkan untuk memenuhi kebutuhan kuliner Anda',
+                
+                // Products
+                'productsTitle': 'Katalog Produk',
+                'productsSubtitle': 'Berbagai pilihan hidangan ayam crispy lezat dengan kualitas premium',
+                'addToCart': 'Tambah',
+                
+                // Testimonials
+                'testimonialsTitle': 'Testimoni Pelanggan',
+                'testimonialsSubtitle': 'Apa kata pelanggan tentang pengalaman mereka menikmati hidangan HAKIKU Crispy Chicken',
+                
+                // Contact
+                'contactTitle': 'Kontak Kami',
+                'contactSubtitle': 'Hubungi kami untuk informasi lebih lanjut atau kunjungi outlet HAKIKU Crispy Chicken terdekat',
+                'contactName': 'Nama Lengkap',
+                'contactEmail': 'Email',
+                'contactMessage': 'Pesan',
+                'contactSubmit': 'Kirim Pesan',
+                
+                // Footer
+                'footerRights': '&copy; 2023 HAKIKU Crispy Chicken. All Rights Reserved.'
+            },
+            en: {
+                // Header
+                'navHome': 'Home',
+                'navAbout': 'About Us',
+                'navServices': 'Services',
+                'navProducts': 'Products',
+                'navTestimonials': 'Testimonials',
+                'navContact': 'Contact',
+                
+                // Hero
+                'heroTitle': 'Premium Chicken Meals, Fresh Every Day',
+                'heroSubtitle': 'Building Your Business Digital Future with premium quality crispy chicken dishes that are fresh every day.',
+                'heroCta': 'Contact Us',
+                
+                // About
+                'aboutTitle': 'About Us',
+                'aboutSubtitle': 'Get to know more about HAKIKU Crispy Chicken and our commitment to serving the best dishes',
+                
+                // Services
+                'servicesTitle': 'Our Services',
+                'servicesSubtitle': 'Various superior services we offer to meet your culinary needs',
+                
+                // Products
+                'productsTitle': 'Product Catalog',
+                'productsSubtitle': 'Various delicious crispy chicken dish options with premium quality',
+                'addToCart': 'Add',
+                
+                // Testimonials
+                'testimonialsTitle': 'Customer Testimonials',
+                'testimonialsSubtitle': 'What customers say about their experience enjoying HAKIKU Crispy Chicken dishes',
+                
+                // Contact
+                'contactTitle': 'Contact Us',
+                'contactSubtitle': 'Contact us for more information or visit the nearest HAKIKU Crispy Chicken outlet',
+                'contactName': 'Full Name',
+                'contactEmail': 'Email',
+                'contactMessage': 'Message',
+                'contactSubmit': 'Send Message',
+                
+                // Footer
+                'footerRights': '&copy; 2023 HAKIKU Crispy Chicken. All Rights Reserved.'
+            }
+        };
+
+        // Current language state
+        let currentLanguage = 'id';
+
+        // Theme Toggle
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const icon = themeToggle.querySelector('i');
+            
+            if (document.body.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+
+        // Check for saved theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            const icon = themeToggle.querySelector('i');
+            icon.classList.remove('fa-moon');
+            icon.classList.add('fa-sun');
+        }
+
+        // Language Toggle
+        languageToggle.addEventListener('click', () => {
+            currentLanguage = currentLanguage === 'id' ? 'en' : 'id';
+            updateLanguage(currentLanguage);
+            localStorage.setItem('language', currentLanguage);
+        });
+
+        // Update language function
+        function updateLanguage(lang) {
+            // Update navigation
+            document.querySelectorAll('nav a').forEach((link, index) => {
+                const keys = ['navHome', 'navAbout', 'navServices', 'navProducts', 'navTestimonials', 'navContact'];
+                if (keys[index]) {
+                    link.textContent = translations[lang][keys[index]];
+                }
+            });
+
+            // Update hero section
+            document.querySelector('.hero h2').textContent = translations[lang]['heroTitle'];
+            document.querySelector('.hero p').textContent = translations[lang]['heroSubtitle'];
+            document.querySelector('.cta-button').textContent = translations[lang]['heroCta'];
+
+            // Update section titles
+            document.querySelector('#about .section-title h2').textContent = translations[lang]['aboutTitle'];
+            document.querySelector('#about .section-title p').textContent = translations[lang]['aboutSubtitle'];
+            
+            document.querySelector('#services .section-title h2').textContent = translations[lang]['servicesTitle'];
+            document.querySelector('#services .section-title p').textContent = translations[lang]['servicesSubtitle'];
+            
+            document.querySelector('#products .section-title h2').textContent = translations[lang]['productsTitle'];
+            document.querySelector('#products .section-title p').textContent = translations[lang]['productsSubtitle'];
+            
+            document.querySelector('#testimonials .section-title h2').textContent = translations[lang]['testimonialsTitle'];
+            document.querySelector('#testimonials .section-title p').textContent = translations[lang]['testimonialsSubtitle'];
+            
+            document.querySelector('#contact .section-title h2').textContent = translations[lang]['contactTitle'];
+            document.querySelector('#contact .section-title p').textContent = translations[lang]['contactSubtitle'];
+
+            // Update form labels
+            document.querySelector('label[for="name"]').textContent = translations[lang]['contactName'];
+            document.querySelector('label[for="email"]').textContent = translations[lang]['contactEmail'];
+            document.querySelector('label[for="message"]').textContent = translations[lang]['contactMessage'];
+            document.querySelector('.submit-button').textContent = translations[lang]['contactSubmit'];
+
+            // Update product buttons
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.textContent = translations[lang]['addToCart'];
+            });
+
+            // Update footer
+            document.querySelector('.copyright p').innerHTML = translations[lang]['footerRights'];
+        }
+
+        // Check for saved language preference
+        const savedLanguage = localStorage.getItem('language');
+        if (savedLanguage) {
+            currentLanguage = savedLanguage;
+            updateLanguage(currentLanguage);
+        }
+
+        // Mobile Menu Toggle
+        mobileMenu.addEventListener('click', () => {
+            nav.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('active');
+            });
+        });
+
+        // Product Modal
+        productCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const productId = card.getAttribute('data-product');
+                const product = products[productId];
+                
+                document.getElementById('modalTitle').textContent = product.title;
+                document.getElementById('modalPrice').textContent = product.price;
+                document.getElementById('modalDescription').textContent = product.description;
+                document.getElementById('modalImage').src = product.image;
+                
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        // Close Modal
+        closeModal.addEventListener('click', () => {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close modal when clicking outside
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Quantity Selector
+        let quantity = 1;
+        
+        minusBtn.addEventListener('click', () => {
+            if (quantity > 1) {
+                quantity--;
+                quantityDisplay.textContent = quantity;
+            }
+        });
+        
+        plusBtn.addEventListener('click', () => {
+            quantity++;
+            quantityDisplay.textContent = quantity;
+        });
+
+        // Add to Cart
+        const addToCartModal = document.querySelector('.add-to-cart-modal');
+        addToCartModal.addEventListener('click', () => {
+            let currentCount = parseInt(cartCount.textContent);
+            cartCount.textContent = currentCount + quantity;
+            
+            // Reset quantity
+            quantity = 1;
+            quantityDisplay.textContent = quantity;
+            
+            // Close modal
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            
+            // Show confirmation (you can replace this with a more sophisticated notification)
+            alert('Produk berhasil ditambahkan ke keranjang!');
+        });
+
+        // Contact Form Submission
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            // Here you would typically send the form data to a server
+            // For this example, we'll just show an alert
+            alert(`Terima kasih ${name}! Pesan Anda telah berhasil dikirim. Kami akan menghubungi Anda di ${email} segera.`);
+            
+            // Reset form
+            contactForm.reset();
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements with animations
+        document.querySelectorAll('.section-title, .service-card, .product-card, .testimonial-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
